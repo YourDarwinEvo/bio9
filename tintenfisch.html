@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konsolidierung: Der Tintenfisch hat keinen Blinden Fleck</title>
+<style>
+:root{--ink:#1b2624;--ink2:#4d5956;--paper:#f6f4ee;--line:#cdd5d1;--pri:#17594f;--pri-d:#0f3f38;--pri-l:#e2efec}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--paper);color:var(--ink);font-size:22px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1500px;margin:0 auto;padding:18px 28px 28px}
+h1{font-size:32px;line-height:1.2;margin:0 0 10px}
+p{margin:0 0 12px}
+.q{border-left:6px solid var(--pri);background:#fff;border-radius:0 12px 12px 0;padding:12px 18px;margin:0 0 14px;font-weight:700;font-size:25px;line-height:1.35}
+.figbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 10px;--figh:max(260px,calc(100vh - 372px))}
+.wrap.open .figbox{--figh:max(200px,32vh)!important}
+.wrap.open .cap{display:none}
+.wrap.open .figbox{margin-bottom:12px}
+svg.fig{display:block;width:100%;height:auto;max-height:var(--figh);margin:0 auto;transition:max-height .25s ease}
+@media (prefers-reduced-motion:reduce){svg.fig{transition:none}}
+svg text{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;fill:#1b2624}
+.figlbl{font-size:20px}
+.cap{font-size:16px;color:var(--ink2);margin:6px 0 14px;text-align:center}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.act{border:2px solid var(--pri);border-radius:12px;background:#fff;overflow:hidden;min-width:0}
+.act.open{grid-column:1/-1;order:-1}
+.act-h{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 20px;border:0;background:#fff;color:var(--pri-d);font:inherit;font-size:23px;font-weight:700;text-align:left;cursor:pointer}
+.act.open .act-h{background:var(--pri);color:#fff}
+.act-h:focus-visible{outline:3px solid #d27d00;outline-offset:-3px}
+.pm{flex:none;width:34px;height:34px;border:2px solid currentColor;border-radius:50%;position:relative}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;transform:translate(-50%,-50%)}
+.pm::before{width:16px;height:3px}
+.pm::after{width:3px;height:16px}
+.act.open .pm::after{display:none}
+.act-b{padding:16px 20px 6px;font-size:22px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 36px}
+@media (max-width:760px){.two{grid-template-columns:1fr}.acts{grid-template-columns:1fr}.wrap{padding:14px 16px 24px}}
+.two h2{font-size:21px;margin:0 0 4px;color:var(--pri-d)}
+.ws{border:2px solid var(--pri);border-radius:10px;overflow:hidden;margin:6px 0 14px}
+.ws-h{display:flex;align-items:center;gap:10px;background:var(--pri-l);color:var(--pri-d);font-weight:700;padding:8px 16px;font-size:20px}
+.ws-h svg{width:26px;height:26px;flex:none}
+.ws-b{padding:12px 16px 2px}
+@media (max-height:820px){.act-b{font-size:20px;padding-top:12px}.act-h{min-height:56px;font-size:22px}.two h2{font-size:20px}.ws-h{font-size:19px;padding:6px 16px}.ws-b{padding-top:10px}}
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap">
+  <h1>Der Tintenfisch hat keinen Blinden Fleck</h1>
+  <div class="q">Vergleiche die beiden Abbildungen. Erkläre, warum der Tintenfisch keinen Blinden Fleck hat.</div>
+  <div class="figbox" id="figbox">
+    <svg id="squidFig" class="fig" viewBox="18 6 824 366" role="img" aria-label="Vergleich eines Ausschnitts der Netzhaut von Mensch und Tintenfisch. Gezeigt sind jeweils das einfallende Licht, die Sehzellen, die Nervenfasern und der Sehnerv."><text x="215" y="28" text-anchor="middle" class="figlbl" font-weight="700">Mensch</text><text x="30" y="72" class="figlbl">Licht</text><line x1="30" y1="108" x2="120" y2="108" stroke="#d27d00" stroke-width="4" stroke-linecap="round"/><polygon points="132,108 118,101 118,115" fill="#d27d00"/><line x1="30" y1="200" x2="120" y2="200" stroke="#d27d00" stroke-width="4" stroke-linecap="round"/><polygon points="132,200 118,193 118,207" fill="#d27d00"/><line x1="30" y1="290" x2="120" y2="290" stroke="#d27d00" stroke-width="4" stroke-linecap="round"/><polygon points="132,290 118,283 118,297" fill="#d27d00"/><rect x="140" y="44" width="12" height="286" fill="#ecd98a" stroke="#a58a2c" stroke-width="1.2"/><line x1="152" y1="58" x2="162" y2="58" stroke="#a58a2c" stroke-width="1.5"/><rect x="162" y="52" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="152" y1="80" x2="162" y2="80" stroke="#a58a2c" stroke-width="1.5"/><rect x="162" y="74" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="152" y1="102" x2="162" y2="102" stroke="#a58a2c" stroke-width="1.5"/><rect x="162" y="96" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="152" y1="124" x2="162" y2="124" stroke="#a58a2c" stroke-width="1.5"/><rect x="162" y="118" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="152" y1="146" x2="162" y2="146" stroke="#a58a2c" stroke-width="1.5"/><rect x="162" y="140" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="152" y1="168" x2="162" y2="168" stroke="#a58a2c" stroke-width="1.5"/><rect x="162" y="162" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="152" y1="234" x2="162" y2="234" stroke="#a58a2c" stroke-width="1.5"/><rect x="162" y="228" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="152" y1="256" x2="162" y2="256" stroke="#a58a2c" stroke-width="1.5"/><rect x="162" y="250" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="152" y1="278" x2="162" y2="278" stroke="#a58a2c" stroke-width="1.5"/><rect x="162" y="272" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="152" y1="300" x2="162" y2="300" stroke="#a58a2c" stroke-width="1.5"/><rect x="162" y="294" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="152" y1="322" x2="162" y2="322" stroke="#a58a2c" stroke-width="1.5"/><rect x="162" y="316" width="36" height="12" rx="6" fill="#2f6f8f"/><rect x="140" y="186" width="260" height="28" fill="#ecd98a" stroke="#a58a2c" stroke-width="1.2"/><rect x="141" y="187" width="11" height="26" fill="#ecd98a"/><text x="320" y="178" text-anchor="middle" class="figlbl">Sehnerv</text><line x1="430" y1="12" x2="430" y2="336" stroke="#cdd5d1" stroke-width="1.5"/><text x="645" y="28" text-anchor="middle" class="figlbl" font-weight="700">Tintenfisch</text><text x="460" y="72" class="figlbl">Licht</text><line x1="460" y1="108" x2="550" y2="108" stroke="#d27d00" stroke-width="4" stroke-linecap="round"/><polygon points="562,108 548,101 548,115" fill="#d27d00"/><line x1="460" y1="200" x2="550" y2="200" stroke="#d27d00" stroke-width="4" stroke-linecap="round"/><polygon points="562,200 548,193 548,207" fill="#d27d00"/><line x1="460" y1="290" x2="550" y2="290" stroke="#d27d00" stroke-width="4" stroke-linecap="round"/><polygon points="562,290 548,283 548,297" fill="#d27d00"/><rect x="570" y="52" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="606" y1="58" x2="616" y2="58" stroke="#a58a2c" stroke-width="1.5"/><rect x="570" y="74" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="606" y1="80" x2="616" y2="80" stroke="#a58a2c" stroke-width="1.5"/><rect x="570" y="96" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="606" y1="102" x2="616" y2="102" stroke="#a58a2c" stroke-width="1.5"/><rect x="570" y="118" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="606" y1="124" x2="616" y2="124" stroke="#a58a2c" stroke-width="1.5"/><rect x="570" y="140" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="606" y1="146" x2="616" y2="146" stroke="#a58a2c" stroke-width="1.5"/><rect x="570" y="162" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="606" y1="168" x2="616" y2="168" stroke="#a58a2c" stroke-width="1.5"/><rect x="570" y="184" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="606" y1="190" x2="616" y2="190" stroke="#a58a2c" stroke-width="1.5"/><rect x="570" y="206" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="606" y1="212" x2="616" y2="212" stroke="#a58a2c" stroke-width="1.5"/><rect x="570" y="228" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="606" y1="234" x2="616" y2="234" stroke="#a58a2c" stroke-width="1.5"/><rect x="570" y="250" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="606" y1="256" x2="616" y2="256" stroke="#a58a2c" stroke-width="1.5"/><rect x="570" y="272" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="606" y1="278" x2="616" y2="278" stroke="#a58a2c" stroke-width="1.5"/><rect x="570" y="294" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="606" y1="300" x2="616" y2="300" stroke="#a58a2c" stroke-width="1.5"/><rect x="570" y="316" width="36" height="12" rx="6" fill="#2f6f8f"/><line x1="606" y1="322" x2="616" y2="322" stroke="#a58a2c" stroke-width="1.5"/><rect x="616" y="44" width="12" height="286" fill="#ecd98a" stroke="#a58a2c" stroke-width="1.2"/><rect x="628" y="186" width="202" height="28" fill="#ecd98a" stroke="#a58a2c" stroke-width="1.2"/><rect x="627" y="187" width="3" height="26" fill="#ecd98a"/><text x="750" y="178" text-anchor="middle" class="figlbl">Sehnerv</text><rect x="40" y="352" width="30" height="12" rx="6" fill="#2f6f8f"/><text x="80" y="363" font-size="18">Sehzellen</text><rect x="190" y="351" width="30" height="14" fill="#ecd98a" stroke="#a58a2c" stroke-width="1.2"/><text x="230" y="363" font-size="18">Nervenfasern und Sehnerv</text><line x1="470" y1="358" x2="500" y2="358" stroke="#d27d00" stroke-width="4"/><polygon points="512,358 498,351 498,365" fill="#d27d00"/><text x="522" y="363" font-size="18">Licht</text></svg>
+  </div>
+  <p class="cap">Ausschnitt aus der Netzhaut, vereinfacht. Das Licht kommt jeweils von links.</p>
+  <div class="acts" id="acts">
+    <section class="act" id="aTipp">
+      <button type="button" class="act-h" aria-expanded="false" aria-controls="bTipp"><span class="pm" aria-hidden="true"></span>Tipp</button>
+      <div class="act-b" id="bTipp" hidden><p>Achte darauf, auf welcher Seite der Sehzellen die Nervenfasern liegen – und was passiert, wenn sie das Auge verlassen.</p></div>
+    </section>
+    <section class="act" id="aLsg">
+      <button type="button" class="act-h" aria-expanded="false" aria-controls="bLsg"><span class="pm" aria-hidden="true"></span>Lösung</button>
+      <div class="act-b" id="bLsg" hidden>
+        <div class="two">
+          <div><h2>Mensch</h2><p>Die Nervenfasern liegen vor den Sehzellen, auf der Seite, von der das Licht kommt. Um das Auge zu verlassen, müssen sie gebündelt durch die Schicht der Sehzellen hindurch. Dort ist kein Platz für Sehzellen: der Blinde Fleck.</p></div>
+          <div><h2>Tintenfisch</h2><p>Die Nervenfasern liegen hinter den Sehzellen. Sie verlassen das Auge, ohne die Schicht der Sehzellen zu durchbrechen. Die Netzhaut ist überall mit Sehzellen besetzt.</p></div>
+        </div>
+        <div class="ws">
+          <div class="ws-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.5 4.1a1.5 1.5 0 0 1 2.1 0l1.3 1.3a1.5 1.5 0 0 1 0 2.1L8.6 18.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.6 6l3.4 3.4M4 20l4.6-1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Arbeitsblatt, Aufgabe 4: zum Vergleich</div>
+          <div class="ws-b"><p>Beim Tintenfisch liegen die Nervenfasern hinter den Sehzellen. Der Sehnerv muss die Schicht der Sehzellen nicht durchbrechen. Deshalb hat der Tintenfisch keinen Blinden Fleck.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="act" id="aWeiter">
+      <button type="button" class="act-h" aria-expanded="false" aria-controls="bWeiter"><span class="pm" aria-hidden="true"></span>Zum Weiterdenken</button>
+      <div class="act-b" id="bWeiter" hidden><p>Die Augen von Mensch und Tintenfisch sind unabhängig voneinander entstanden. Sie sehen sich ähnlich, sind im Detail aber verschieden gebaut.</p></div>
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+  'use strict';
+  var ORDER=['aTipp','aLsg','aWeiter'],wrap=document.getElementById('wrap');
+  function el(id){ return document.getElementById(id); }
+  function isOpen(id){ return el(id).classList.contains('open'); }
+  function set(id,on){
+    var a=el(id),h=a.querySelector('.act-h');
+    a.classList.toggle('open',on); h.setAttribute('aria-expanded',on?'true':'false');
+    a.querySelector('.act-b').hidden=!on;
+  }
+  /* solange nichts aufgedeckt ist, füllt die Abbildung den freien Platz des Fensters */
+  function fit(){
+    var box=el('figbox'),fig=box.querySelector('svg');
+    if(wrap.classList.contains('open')){ box.style.removeProperty('--figh'); return; }
+    /* Höhe von allem außer der Zeichnung; unabhängig von ihrer momentanen Größe */
+    var rest=wrap.offsetHeight-fig.getBoundingClientRect().height;
+    box.style.setProperty('--figh',Math.max(260,Math.floor(window.innerHeight-rest-2))+'px');
+  }
+  window.addEventListener('resize',fit);
+  window.addEventListener('orientationchange',function(){ setTimeout(fit,250); });
+  function sync(lastOpened){
+    var any=false,i; for(i=0;i<ORDER.length;i++) any=any||isOpen(ORDER[i]);
+    wrap.classList.toggle('open',any); fit();
+    if(!lastOpened) return;
+    /* Abbildung und aufgedeckter Abschnitt sollen zusammen sichtbar sein */
+    setTimeout(function(){
+      var r=el(lastOpened).getBoundingClientRect();
+      if(r.bottom>window.innerHeight||r.top<0){
+        var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var y=el('figbox').getBoundingClientRect().top+window.pageYOffset-8;
+        try{ window.scrollTo({top:y,behavior:calm?'auto':'smooth'}); }catch(e){ window.scrollTo(0,y); }
+      }
+    },300);
+  }
+  function toggle(id){
+    var on=!isOpen(id);
+    if(on&&id==='aLsg') set('aTipp',false);   /* die Lösung ersetzt den Tipp */
+    set(id,on); sync(on?id:null);
+  }
+  ORDER.forEach(function(id){ el(id).querySelector('.act-h').addEventListener('click',function(){ toggle(id); }); });
+  /* Presenter und Tastatur: weiter = nächsten Abschnitt aufdecken, zurück = letzten schließen */
+  var step=0;
+  fit();
+  document.addEventListener('keydown',function(e){
+    if(e.target&&e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter')) return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){
+      e.preventDefault();
+      for(var i=0;i<ORDER.length;i++){ if(i>=step&&!isOpen(ORDER[i])){ toggle(ORDER[i]); step=i+1; return; } }
+    }
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){
+      e.preventDefault();
+      for(var j=ORDER.length-1;j>=0;j--){ if(isOpen(ORDER[j])){ toggle(ORDER[j]); step=j; return; } }
+      step=0;
+    }
+  });
+})();
+</script>
+</body>
+</html>
